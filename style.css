@@ -1,0 +1,170 @@
+/* =========================================================
+   1. PENGATURAN DASAR (DIKUNCI MODE LAPTOP / DESKTOP)
+   ========================================================= */
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+:root { --hijau-tua: #0a4f3b; --hijau-widget: #178363; }
+
+/* Lebar minimum dikunci 1100px agar di HP bentuknya tidak berubah sama sekali */
+body { background-color: #f9f9f9; color: #333; line-height: 1.6; min-width: 1100px; overflow-x: auto; }
+
+/* =========================================================
+   2. NAVBAR & HEADER
+   ========================================================= */
+.navbar { display: flex; justify-content: space-between; align-items: center; background-color: var(--hijau-tua); color: white; padding: 12px 5%; position: sticky; top: 0; z-index: 1000; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+.navbar-left { display: flex; align-items: center; gap: 12px; }
+.logo { height: 45px; width: auto; }
+.brand-text h1 { font-size: 1.2rem; margin: 0; letter-spacing: 0.5px; }
+.brand-text p { font-size: 0.8rem; color: #d1e7dd; margin: 0; }
+
+.navbar-right { display: flex; align-items: center; gap: 20px; }
+.nav-link { color: white; text-decoration: none; font-size: 0.95rem; font-weight: 500; transition: color 0.3s ease; }
+.nav-link:hover, .nav-link.active { color: #a3d9c9; }
+
+/* Menu Garis Tiga Dihapus Total */
+.menu-toggle { display: none !important; }
+
+/* =========================================================
+   3. HERO SECTION & SLIDER
+   ========================================================= */
+.hero { position: relative; height: 70vh; min-height: 400px; display: flex; align-items: center; justify-content: center; text-align: center; color: white; overflow: hidden; }
+.hero-profil { height: 50vh; }
+.hero-slide { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background-size: cover; background-position: center; z-index: 1; transition: background-image 0.5s ease-in-out; }
+.hero-overlay { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.55); z-index: 2; }
+.hero-content { position: relative; z-index: 3; padding: 0 20px; max-width: 800px; }
+.hero-content h2 { font-size: 3rem; margin-bottom: 10px; text-shadow: 2px 2px 5px rgba(0,0,0,0.5); }
+.hero-content p { font-size: 1.2rem; text-shadow: 1px 1px 3px rgba(0,0,0,0.5); }
+
+.arrow { position: absolute; top: 50%; transform: translateY(-50%); background: rgba(255,255,255,0.3); border: none; color: white; font-size: 2rem; width: 50px; height: 50px; border-radius: 50%; cursor: pointer; z-index: 4; transition: 0.3s; display: flex; align-items: center; justify-content: center;}
+.arrow:hover { background: rgba(255,255,255,0.6); color: var(--hijau-tua); }
+.arrow-left { left: 20px; }
+.arrow-right { right: 20px; }
+
+/* =========================================================
+   4. KONTEN HOME (Jelajahi, Lurah, Wilayah)
+   ========================================================= */
+.jelajahi-desa { display: flex; padding: 60px 5%; background: #fff; gap: 40px; align-items: center; }
+.jelajahi-left { flex: 1; }
+.jelajahi-left h2 { color: var(--hijau-tua); margin-bottom: 15px; font-size: 2rem; }
+.jelajahi-right { flex: 1.5; display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+
+/* TAB 4 KOTAK DIPERBARUI (Lebih Hidup & Cerah) */
+.jelajahi-card { 
+    background: linear-gradient(135deg, #1ab88a 0%, #0d7a56 100%); 
+    color: white; 
+    padding: 30px 15px; 
+    border-radius: 15px; 
+    text-align: center; 
+    text-decoration: none; 
+    transition: all 0.3s ease; 
+    display: flex; 
+    flex-direction: column; 
+    gap: 12px; 
+    align-items: center;
+    box-shadow: 0 6px 15px rgba(13, 122, 86, 0.3);
+    border: 1px solid #2bd4a2;
+}
+.jelajahi-card:hover { 
+    transform: translateY(-8px); 
+    background: linear-gradient(135deg, #20d4a0 0%, #109167 100%); 
+    box-shadow: 0 12px 25px rgba(13, 122, 86, 0.4);
+}
+.card-icon { font-size: 2.5rem; }
+
+/* FOTO LURAH DIPERBARUI (Lebih Proporsional) */
+.profil-lurah { padding: 60px 5%; background: #f0f7f4; }
+.lurah-container { 
+    display: flex; 
+    max-width: 950px; 
+    margin: 0 auto; 
+    background: #fff; 
+    border-radius: 20px; 
+    box-shadow: 0 10px 30px rgba(0,0,0,0.06); 
+    align-items: center;
+    padding: 35px; /* Jarak agar foto tidak menabrak tepi */
+    gap: 40px; 
+}
+.lurah-image { flex: 0.6; text-align: center; }
+.lurah-image img { 
+    width: 100%; 
+    max-width: 250px; /* Ukuran maksimal dikunci agar tidak raksasa */
+    height: auto; 
+    border-radius: 15px; 
+    object-fit: cover; 
+    box-shadow: 0 8px 20px rgba(0,0,0,0.1); 
+}
+.lurah-info { flex: 1.4; padding: 10px; }
+.lurah-info h3 { color: #666; font-size: 1.1rem; margin-bottom: 5px; }
+.lurah-info h2 { color: var(--hijau-tua); font-size: 2.2rem; margin-bottom: 15px; }
+.lurah-info p { font-style: italic; color: #555; line-height: 1.8; font-size: 1.05rem;}
+
+.info-wilayah { padding: 60px 5%; background: #fff; }
+.wilayah-container { max-width: 1000px; margin: 0 auto; }
+.wilayah-header { text-align: center; margin-bottom: 40px; }
+.wilayah-header h2 { color: var(--hijau-tua); font-size: 2rem; margin-bottom: 10px;}
+.wilayah-content { display: flex; gap: 40px; align-items: center; }
+.lingkungan-list { flex: 2; display: grid; grid-template-columns: repeat(4, 1fr); gap: 15px; }
+.lingkungan-item { background: #f8f9fa; padding: 15px; border-radius: 8px; border: 1px solid #eaeaea; text-align: center; font-weight: 500; font-size: 1rem; transition: 0.3s; }
+.lingkungan-item:hover { background: var(--hijau-tua); color: white; cursor: pointer; }
+
+/* ANGKA RT DIPERBARUI (Ukuran Sama dengan Lingkungan) */
+.rt-stat { 
+    flex: 1; 
+    display: flex; 
+    align-items: center; 
+    justify-content: center;
+    gap: 8px; /* Teks bersebelahan */
+    background: #eef5f2; 
+    padding: 15px 20px; 
+    border-radius: 12px; 
+    border: 2px solid var(--hijau-widget); 
+}
+.rt-number { font-size: 1rem; font-weight: bold; color: var(--hijau-tua); }
+.rt-label { font-size: 1rem; color: #555; font-weight: 500; }
+
+/* MODAL LINGKUNGAN */
+.modal { display: none; position: fixed; z-index: 2000; left: 0; top: 0; width: 100%; height: 100%; overflow: auto; background-color: rgba(0,0,0,0.6); }
+.modal-content { background-color: #fefefe; margin: 5% auto; padding: 30px; border-radius: 15px; width: 90%; max-width: 500px; position: relative; animation: modalFadeIn 0.3s; }
+@keyframes modalFadeIn { from {opacity: 0; transform: translateY(-20px);} to {opacity: 1; transform: translateY(0);} }
+.close-modal { color: #aaa; float: right; font-size: 28px; font-weight: bold; cursor: pointer; }
+.close-modal:hover { color: black; }
+
+/* =========================================================
+   5. INFOGRAFIS, PROFIL & UMKM BOX (GRID TETAP)
+   ========================================================= */
+.infografis-content, .profil-content { padding: 50px 5%; }
+.info-container, .profil-box { max-width: 1100px; margin: 0 auto; background: #fff; padding: 40px; border-radius: 12px; box-shadow: 0 5px 20px rgba(0,0,0,0.05); }
+.section-title { color: var(--hijau-tua); border-bottom: 2px solid var(--hijau-widget); padding-bottom: 10px; margin-bottom: 25px; margin-top: 40px; font-size: 1.5rem; }
+
+/* Grid dikunci agar berjejer ke samping di semua perangkat */
+.stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.stat-card { background: #f8f9fa; padding: 25px 15px; border-radius: 10px; text-align: center; border: 1px solid #eaeaea; transition: transform 0.3s; }
+.stat-card.primary { background: #eef5f2; border-color: var(--hijau-widget); }
+.stat-card:hover { transform: translateY(-5px); }
+.stat-icon { font-size: 2.5rem; display: block; margin-bottom: 10px; }
+.stat-number { font-size: 2rem; font-weight: bold; color: var(--hijau-tua); }
+.stat-number span { font-size: 1rem; color: #666; font-weight: normal; }
+
+.pekerjaan-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+.pekerjaan-item { display: flex; align-items: center; gap: 15px; background: #fff; padding: 15px; border-radius: 8px; border: 1px solid #eaeaea; }
+.p-icon { font-size: 2rem; }
+.p-info { flex-grow: 1; }
+.progress-bar { width: 100%; height: 8px; background: #eee; border-radius: 4px; overflow: hidden; margin-top: 5px; }
+.progress { height: 100%; background: var(--hijau-widget); }
+
+.fasilitas-grid, .umkm-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.fasilitas-card { display: flex; align-items: flex-start; gap: 15px; background: #fff; padding: 20px; border-radius: 10px; text-decoration: none; color: inherit; border: 1px solid #eaeaea; transition: all 0.3s; }
+.fasilitas-card:hover { transform: translateY(-5px); box-shadow: 0 8px 15px rgba(0,0,0,0.08); border-color: var(--hijau-widget); }
+.fasilitas-icon { font-size: 2.5rem; }
+.fasilitas-details h4 { margin: 0 0 5px 0; color: var(--hijau-tua); font-size: 1.1rem;}
+.fasilitas-details p { font-size: 0.85rem; color: #666; margin: 0; line-height: 1.4;}
+
+.badge { display: inline-block; padding: 4px 10px; border-radius: 20px; font-size: 0.75rem; font-weight: bold; margin-bottom: 8px;}
+.badge.islam { background-color: #d1fae5; color: #065f46; }
+.badge.kristen, .badge.katolik { background-color: #e0e7ff; color: #075985; }
+.badge.abu { background-color: #f1f5f9; color: #475569; }
+
+/* =========================================================
+   6. FOOTER
+   ========================================================= */
+.site-footer { background: var(--hijau-tua); color: white; padding: 40px 5% 20px; text-align: center; margin-top: 50px; }
+.footer-copy { margin-top: 20px; font-size: 0.9rem; color: #a3d9c9; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 15px; }
